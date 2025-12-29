@@ -19,16 +19,38 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  late TextEditingController emailController;
+  late TextEditingController passwordController;
+
+  @override
+  void initState() {
+    super.initState();
+    emailController = TextEditingController();
+    passwordController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    TextEditingController emailController = TextEditingController();
-    TextEditingController passwordController = TextEditingController();
+    final size = MediaQuery.of(context).size;
+    final width = size.width;
+    final height = size.height;
+
     return Scaffold(
       backgroundColor: AppColors.scaffoldBackground,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+            padding: EdgeInsets.symmetric(
+              horizontal: width * 0.05,
+              vertical: height * 0.03,
+            ),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 480),
               child: BlocConsumer<AuthCubit, AuthState>(
@@ -40,14 +62,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         backgroundColor: Colors.green,
                       ),
                     );
-                    //navigate to home screen
                     Navigator.pushReplacement(
                       context,
-                      MaterialPageRoute(
-                        builder: (context) {
-                          return HomeScreen();
-                        },
-                      ),
+                      MaterialPageRoute(builder: (_) => const HomeScreen()),
                     );
                   } else if (state is LoginFailure) {
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -62,35 +79,40 @@ class _LoginScreenState extends State<LoginScreen> {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Text('Login', style: AppTextStyles.h2),
-                      const SizedBox(height: 24),
-
+                      SizedBox(height: height * 0.08),
+                      Text(
+                        'Login',
+                        style: TextStyle(
+                          fontSize: width * 0.08,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                      SizedBox(height: height * 0.03),
                       const Align(
                         alignment: Alignment.centerLeft,
                         child: Text('Email', style: AppTextStyles.label),
                       ),
-                      const SizedBox(height: 8),
+                      SizedBox(height: height * 0.01),
                       CustomeFormTextField(
                         controller: emailController,
                         icon: Icons.alternate_email,
-                        text: 'email',
+                        text: 'Email',
+                        isPassword: false,
                       ),
-                      const SizedBox(height: 16),
-
-                      const SizedBox(height: 16),
-
+                      SizedBox(height: height * 0.02),
                       const Align(
                         alignment: Alignment.centerLeft,
                         child: Text('Password', style: AppTextStyles.label),
                       ),
-                      const SizedBox(height: 8),
+                      SizedBox(height: height * 0.01),
                       CustomeFormTextField(
                         controller: passwordController,
-                        
                         icon: Icons.lock_outline,
-                        text: 'password',
+                        text: 'Password',
+                        isPassword: true,
                       ),
-                      const SizedBox(height: 24),
+                      SizedBox(height: height * 0.03),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
@@ -99,22 +121,21 @@ class _LoginScreenState extends State<LoginScreen> {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) {
-                                    return SignUpScreen();
-                                  },
+                                  builder: (_) => const SignUpScreen(),
                                 ),
                               );
                             },
                             child: Text(
-                              'Don\'t have account? Sign Up',
+                              'Don\'t have an account? \nSign Up',
                               style: TextStyle(
                                 color: AppColors.buttoncolor,
-                                fontSize: 16,
+                                fontSize: width * 0.04,
                               ),
                             ),
                           ),
                         ],
                       ),
+                      SizedBox(height: height * 0.02),
                       CustomeButton(
                         text: 'Login',
                         onTap: () {
@@ -124,8 +145,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           );
                         },
                       ),
-                      const SizedBox(height: 16),
-
+                      SizedBox(height: height * 0.03),
                       const OrDivider(),
                     ],
                   );

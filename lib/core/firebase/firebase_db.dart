@@ -54,84 +54,79 @@ class FirebaseDB {
   }
 
   Future<void> addDate() async {
-    final List<MealModel> mealsData = [
-      // 🥣 Breakfast meals
-      MealModel(
-        name: 'Avocado Toast with Eggs',
-        calories: 350,
-        image:
-            'https://images.unsplash.com/photo-1541519227354-08fa5d50c44d?w=800',
-        description: 'Whole grain toast with mashed avocado and poached eggs',
-        mealType: 'Breakfast',
-      ),
-      MealModel(
-        name: 'Greek Yogurt Parfait',
-        calories: 280,
-        image:
-            'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800',
-        description: 'Greek yogurt layered with fresh berries and granola',
-        mealType: 'Breakfast',
-      ),
-      MealModel(
-        name: 'Oatmeal Bowl',
-        calories: 320,
-        image:
-            'https://images.unsplash.com/photo-1517673132405-a56a62b18caf?w=800',
-        description: 'Oatmeal topped with banana, nuts and honey',
-        mealType: 'Breakfast',
-      ),
-      // 🍛 Lunch meals
-      MealModel(
-        name: 'Grilled Chicken Salad',
-        calories: 420,
-        image:
-            'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800',
-        description: 'Fresh mixed greens with grilled chicken breast',
-        mealType: 'Lunch',
-      ),
-      MealModel(
-        name: 'Quinoa Buddha Bowl',
-        calories: 480,
-        image:
-            'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800',
-        description: 'Quinoa with roasted vegetables and chickpeas',
-        mealType: 'Lunch',
-      ),
-      MealModel(
-        name: 'Turkey Wrap',
-        calories: 390,
-        image:
-            'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=800',
-        description: 'Whole wheat wrap with turkey, lettuce and tomato',
-        mealType: 'Lunch',
-      ),
-      // 🍽️ Dinner meals
-      MealModel(
-        name: 'Grilled Salmon with Vegetables',
-        calories: 520,
-        image:
-            'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800',
-        description: 'Fresh grilled salmon with steamed broccoli and carrots',
-        mealType: 'Dinner',
-      ),
-      MealModel(
-        name: 'Chicken Stir Fry',
-        calories: 460,
-        image:
-            'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800',
-        description: 'Chicken with mixed vegetables in Asian sauce',
-        mealType: 'Dinner',
-      ),
-      MealModel(
-        name: 'Grilled Steak',
-        calories: 580,
-        image:
-            'https://images.unsplash.com/photo-1558030006-450675393462?w=800',
-        description: 'Tender grilled steak with garlic mashed potatoes',
-        mealType: 'Dinner',
-      ),
-    ];
-    for (var meal in mealsData) {
+    final List<MealModel> coffeeShopData = [
+  // ☕ Hot Drinks
+  MealModel(
+    name: 'Cappuccino',
+    Price: 5.50,
+    image:
+        'https://images.unsplash.com/photo-1534778101976-62847782c213',
+    description: 'Rich espresso with steamed milk and foam',
+    mealType: 'Hot Drinks',
+  ),
+  MealModel(
+    name: 'Latte',
+    Price: 4.40,
+    image:
+        'https://images.unsplash.com/photo-1570968915860-54d5c301fa9f',
+    description: 'Smooth espresso with creamy steamed milk',
+    mealType: 'Hot Drinks',
+  ),
+  MealModel(
+    name: 'Americano',
+    Price: 8.40,
+    image:
+        'https://images.unsplash.com/photo-1499961024600-ad094db305cc?q=80&w=1080&auto=format&fit=crop',
+    description: 'Espresso diluted with hot water',
+    mealType: 'Hot Drinks',
+  ),
+
+  // ❄️ Cold Drinks
+  MealModel(
+    name: 'Iced Coffee',
+    Price: 7.40,
+    image:
+        'https://images.unsplash.com/photo-1517701604599-bb29b565090c',
+    description: 'Chilled brewed coffee served over ice',
+    mealType: 'Cold Drinks',
+  ),
+  MealModel(
+    name: 'Iced Latte',
+    Price: 6.40,
+    image:
+        'https://images.unsplash.com/photo-1572286258217-40142c1c6a70?q=80&w=1080&auto=format&fit=crop',
+    description: 'Cold espresso with milk and ice',
+    mealType: 'Cold Drinks',
+  ),
+  MealModel(
+    name: 'Frappuccino',
+    Price: 2.40,
+    image:
+        'https://images.unsplash.com/photo-1570968915860-54d5c301fa9f',
+    description: 'Blended coffee with milk and ice',
+    mealType: 'Cold Drinks',
+  ),
+
+  // 🍰 Desserts
+  MealModel(
+    name: 'Chocolate Muffin',
+    Price: 4.20,
+    image:
+        'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=1080&auto=format&fit=crop',
+    description: 'Soft chocolate muffin with rich cocoa flavor',
+    mealType: 'Desserts',
+  ),
+  MealModel(
+    name: 'Cheesecake',
+    Price: 4.80,
+    image:
+        'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=1080&auto=format&fit=crop',
+    description: 'Classic creamy cheesecake',
+    mealType: 'Desserts',
+  ),
+  
+];
+    for (var meal in coffeeShopData) {
       await firestore.collection('Meals').add(meal.toJson());
     }
   }

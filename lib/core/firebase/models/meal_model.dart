@@ -3,14 +3,14 @@ class MealModel {
   final String description;
   final String image;
   final String mealType;
-  final int calories;
+  final double Price;
 
   MealModel({
     required this.name,
     required this.description,
     required this.image,
     required this.mealType,
-    required this.calories,
+    required this.Price,
   });
 
   Map<String, dynamic> toJson() {
@@ -19,7 +19,7 @@ class MealModel {
       "description": description,
       "imageUrl": image,
       "mealType": mealType,
-      "calories": calories,
+      "Price": Price,
     };
   }
 
@@ -29,8 +29,7 @@ class MealModel {
       description: json["description"],
       image: json["imageUrl"],
       mealType: json["mealType"],
-      calories: json["calories"],
+      Price: json["Price"],
     );
   }
 }
-

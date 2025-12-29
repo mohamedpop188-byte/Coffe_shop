@@ -9,6 +9,10 @@ class OnboardingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+    final height = size.height;
+    final width = size.width;
+
     return Scaffold(
       backgroundColor: AppColors.scaffoldBackground,
       body: Center(
@@ -21,7 +25,8 @@ class OnboardingScreen extends StatelessWidget {
                   children: [
                     Image.asset(
                       'assets/Coffee.png',
-                      height: 600,
+                      height: height * 0.75, // بدل 600
+                      width: width,
                       fit: BoxFit.cover,
                     ),
                     Container(
@@ -40,45 +45,42 @@ class OnboardingScreen extends StatelessWidget {
                     ),
 
                     Positioned(
-                      bottom: 60,
+                      bottom: height * 0.08, // بدل 60
                       left: 0,
                       right: 0,
-
                       child: Text(
                         'Fall in Love with\n Coffee in Blissful\n Delight!',
                         textAlign: TextAlign.center,
                         style: AppTextStyles.h1,
                       ),
                     ),
+
                     Positioned(
-                      bottom: 10,
+                      bottom: height * 0.02, // بدل 10
                       left: 0,
                       right: 0,
-
+                      
                       child: Text(
                         'Welcome to our cozy coffee corner, where\n every cup is a delightful for you.',
                         textAlign: TextAlign.center,
                         style: AppTextStyles.muted,
                       ),
                     ),
-
-                    //text end
                   ],
                 ),
               ),
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 45),
+              padding: EdgeInsets.symmetric(
+                horizontal: width * 0.04, // بدل 16
+                vertical: height * 0.055, // بدل 45
+              ),
               child: CustomeButton(
                 text: 'Start',
                 onTap: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(
-                      builder: (context) {
-                        return LoginScreen();
-                      },
-                    ),
+                    MaterialPageRoute(builder: (_) => const LoginScreen()),
                   );
                 },
               ),

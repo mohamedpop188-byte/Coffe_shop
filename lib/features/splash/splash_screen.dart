@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_module_4/core/theme/style_color.dart';
 import 'package:flutter_module_4/core/theme/app_text_styles.dart';
-import 'package:flutter_module_4/features/onboarding/onboarding_screen.dart'
-    show OnboardingScreen;
+import 'package:flutter_module_4/features/onboarding/onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -25,6 +24,10 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+    final height = size.height;
+    final width = size.width;
+
     return Scaffold(
       backgroundColor: AppColors.scaffoldBackground,
       body: Column(
@@ -36,7 +39,8 @@ class _SplashScreenState extends State<SplashScreen> {
                 children: [
                   Image.asset(
                     'assets/Coffee.png',
-                    height: 600,
+                    height: height * 0.75, // بدل 600
+                    width: width,
                     fit: BoxFit.cover,
                   ),
                   Container(
@@ -54,7 +58,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     ),
                   ),
                   Positioned(
-                    bottom: 140,
+                    bottom: height * 0.17, // بدل 140
                     left: 0,
                     right: 0,
                     child: Text(

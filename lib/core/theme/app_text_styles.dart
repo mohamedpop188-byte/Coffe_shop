@@ -34,7 +34,7 @@ class AppTextStyles {
 
   // نص مساعد/رمادي
   static const TextStyle muted = TextStyle(
-    fontSize: 14,
+    fontSize: 16,
     color: AppColors.grey600,
   );
 }

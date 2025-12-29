@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_module_4/core/theme/style_color.dart';
-import 'package:flutter_module_4/core/theme/app_text_styles.dart';
-import 'package:flutter_module_4/features/favourite/favourite_screen.dart';
-import 'package:flutter_module_4/features/home/cubit/logic.dart';
-import 'package:flutter_module_4/features/home/cubit/state.dart';
-import 'package:flutter_module_4/features/home/widgets/custome_category_button.dart';
-import 'package:flutter_module_4/features/home/widgets/custome_food_card.dart';
+import 'package:flutter_module_4/features/Detail/Detail_screen.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import 'cubit/logic.dart';
+import 'cubit/state.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -16,9 +15,8 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final List<String> categories = const ['Breakfast', 'Lunch', 'Dinner'];
-
-  int selectedIndex = 0;
+  int selectedCategory = 0;
+  final categories = ["All Coffee", "Hot Drinks", "Desserts", "Cold Drinks"];
 
   @override
   void initState() {
@@ -29,116 +27,255 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.all(18),
+      backgroundColor: AppColors.primaryLight,
+      bottomNavigationBar: _bottomNav(),
+      body: SingleChildScrollView(
         child: Column(
           children: [
-            const SizedBox(height: 10),
-            Row(
-              children: const [
-                Icon(
-                  Icons.wb_sunny_outlined,
-                  size: 35,
-                  color: AppColors.accent,
-                ),
-                Text(
-                  " Good Morning",
-                  style: TextStyle(
-                    color: AppColors.bodyText,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w500,
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Container(
+                  padding: const EdgeInsets.fromLTRB(16, 60, 16, 120),
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Color(0xff1C1C1C), Color(0xff2A2A2A)],
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        "Location",
+                        style: TextStyle(color: Colors.grey, fontSize: 14),
+                      ),
+                      const SizedBox(height: 6),
+                      Row(
+                        children: const [
+                          Text(
+                            "Bilzen, Tanjungbalai",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          Icon(Icons.keyboard_arrow_down, color: Colors.white),
+                        ],
+                      ),
+                      const SizedBox(height: 25),
+                      TextField(
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
+                        ),
+                        decoration: InputDecoration(
+                          hintText: "Search coffee",
+                          hintStyle: const TextStyle(color: Colors.grey),
+                          prefixIcon: const Icon(
+                            Icons.search,
+                            color: Colors.grey,
+                          ),
+                          filled: true,
+                          fillColor: const Color(0xff2F2F2F),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(14),
+                            borderSide: BorderSide.none,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                Spacer(),
-                Icon(Icons.shopping_cart),
-              ],
-            ),
-
-            const SizedBox(height: 15),
-            Row(
-              children: [
-                const Text("Category", style: AppTextStyles.sectionTitle),
-                const Spacer(),
-                TextButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => FavouriteScreen()),
-                    );
-                  },
-                  child: const Text(
-                    "See All",
-                    style: TextStyle(
-                      color: AppColors.primary,
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
+                Positioned(
+                  top: 220,
+                  left: 16,
+                  right: 16,
+                  child: Container(
+                    height: 155,
+                    decoration: BoxDecoration(
+                      color: const Color(0xff9B6B43),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(20),
+                      child: Image.asset(
+                        "assets/Banner.png",
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                 ),
               ],
             ),
-
-            SizedBox(
-              height: 60,
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                itemCount: categories.length,
-                itemBuilder: (context, index) {
-                  return CustomeCategoryButton(
-                    text: categories[index],
-                    isSelected: selectedIndex == index,
-                    onTap: () {
-                      setState(() => selectedIndex = index);
-                      context.read<MaelCubit>().filterMeals(categories[index]);
-                    },
-                  );
-                },
-              ),
-            ),
-
-            const SizedBox(height: 12),
-
-            /// Meals
-            Expanded(
-              child: BlocBuilder<MaelCubit, MealState>(
-                builder: (context, state) {
-                  if (state is MealLoading) {
-                    return const Center(child: CircularProgressIndicator());
-                  }
-
-                  if (state is MealError) {
-                    return Center(child: Text(state.error));
-                  }
-
-                  if (state is MealLoaded) {
-                    return GridView.builder(
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            crossAxisSpacing: 12,
-                            mainAxisSpacing: 12,
-                            childAspectRatio: 3 / 4,
-                          ),
-                      itemCount: state.meals.length,
-                      itemBuilder: (context, index) {
-                        final meal = state.meals[index];
-                        return CustomeFoodCard(
-                          imageUrl: meal.image,
-                          title: meal.name,
-                          kcal: meal.calories,
-                          time: '5',
-                        );
-                      },
-                    );
-                  }
-
-                  return const SizedBox();
-                },
-              ),
-            ),
+            const SizedBox(height: 90),
+            _categories(),
+            _coffeeGrid(),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _categories() {
+    return SizedBox(
+      height: 120.h,
+      child: ListView.builder(
+        padding: EdgeInsets.symmetric(horizontal: 40.w),
+        scrollDirection: Axis.horizontal,
+        itemCount: categories.length,
+        itemBuilder: (context, index) {
+          final isSelected = selectedCategory == index;
+          return GestureDetector(
+            onTap: () {
+              setState(() => selectedCategory = index);
+              context.read<MaelCubit>().filterMeals(categories[index]);
+            },
+            child: Container(
+              margin: EdgeInsets.only(right: 30.w),
+              padding: EdgeInsets.symmetric(horizontal: 50.w),
+              decoration: BoxDecoration(
+                color: isSelected ? const Color(0xffC67C4E) : Colors.white,
+                borderRadius: BorderRadius.circular(25.r),
+              ),
+              child: Center(
+                child: Text(
+                  categories[index],
+                  style: TextStyle(
+                    color: isSelected ? Colors.white : Colors.black,
+                    fontSize: 40.sp,
+                    fontWeight: isSelected
+                        ? FontWeight.bold
+                        : FontWeight.normal,
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _coffeeGrid() {
+    return BlocBuilder<MaelCubit, MealState>(
+      builder: (context, state) {
+        if (state is MealLoading)
+          return const Center(child: CircularProgressIndicator());
+        if (state is MealLoaded) {
+          final meals = state.meals;
+          return Padding(
+            padding: const EdgeInsets.all(16),
+            child: GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: meals.length,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisSpacing: 16,
+                crossAxisSpacing: 16,
+                childAspectRatio: 0.75,
+              ),
+              itemBuilder: (context, index) {
+                final meal = meals[index];
+                return InkWell(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => CoffeeDetailScreen(mealModel: meal),
+                      ),
+                    );
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: Image.network(
+                            meal.image,
+                            height: 120,
+                            width: double.infinity,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          meal.name,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        Text(
+                          meal.description,
+                          style: const TextStyle(
+                            color: Colors.grey,
+                            fontSize: 12,
+                          ),
+                        ),
+                        const Spacer(),
+                        Row(
+                          children: [
+                            Text(
+                              "\$ ${meal.Price}",
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 16,
+                              ),
+                            ),
+                            const Spacer(),
+                            Container(
+                              padding: const EdgeInsets.all(6),
+                              decoration: BoxDecoration(
+                                color: const Color(0xffC67C4E),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: const Icon(
+                                Icons.add,
+                                color: Colors.white,
+                                size: 18,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          );
+        }
+        if (state is MealError) return Center(child: Text(state.error));
+        return const SizedBox();
+      },
+    );
+  }
+
+  Widget _bottomNav() {
+    return BottomNavigationBar(
+      selectedItemColor: const Color(0xffC67C4E),
+      unselectedItemColor: Colors.grey,
+      showSelectedLabels: false,
+      showUnselectedLabels: false,
+      items: const [
+        BottomNavigationBarItem(icon: Icon(Icons.home), label: ""),
+        BottomNavigationBarItem(icon: Icon(Icons.favorite_border), label: ""),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.shopping_bag_outlined),
+          label: "",
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.notifications_none),
+          label: "",
+        ),
+      ],
     );
   }
 }

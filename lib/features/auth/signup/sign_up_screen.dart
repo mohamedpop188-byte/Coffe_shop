@@ -14,22 +14,45 @@ class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
 
   @override
-  State<SignUpScreen> createState() => _LoginScreenState();
+  State<SignUpScreen> createState() => _SignUpScreenState();
 }
 
-class _LoginScreenState extends State<SignUpScreen> {
+class _SignUpScreenState extends State<SignUpScreen> {
+  late TextEditingController emailController;
+  late TextEditingController nameController;
+  late TextEditingController passwordController;
+
+  @override
+  void initState() {
+    super.initState();
+    emailController = TextEditingController();
+    nameController = TextEditingController();
+    passwordController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    nameController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    TextEditingController emailController = TextEditingController();
-    TextEditingController nameController = TextEditingController();
-    TextEditingController passwordController = TextEditingController();
+    final size = MediaQuery.of(context).size;
+    final width = size.width;
+    final height = size.height;
 
     return Scaffold(
       backgroundColor: AppColors.scaffoldBackground,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+            padding: EdgeInsets.symmetric(
+              horizontal: width * 0.05,
+              vertical: height * 0.03,
+            ),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 480),
               child: BlocConsumer<AuthCubit, AuthState>(
@@ -41,14 +64,9 @@ class _LoginScreenState extends State<SignUpScreen> {
                         backgroundColor: Colors.green,
                       ),
                     );
-                    //navigate to login screen
                     Navigator.pushReplacement(
                       context,
-                      MaterialPageRoute(
-                        builder: (context) {
-                          return LoginScreen();
-                        },
-                      ),
+                      MaterialPageRoute(builder: (_) => const LoginScreen()),
                     );
                   } else if (state is AuthFailure) {
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -63,68 +81,79 @@ class _LoginScreenState extends State<SignUpScreen> {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Text('SignUp', style: AppTextStyles.h2),
-                      const SizedBox(height: 24),
+                      SizedBox(height: height * 0.08),
+                      Text(
+                        'Sign Up',
+                        style: TextStyle(
+                          fontSize: width * 0.08,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                      SizedBox(height: height * 0.03),
 
                       const Align(
                         alignment: Alignment.centerLeft,
                         child: Text('Email', style: AppTextStyles.label),
                       ),
-                      const SizedBox(height: 8),
+                      SizedBox(height: height * 0.01),
                       CustomeFormTextField(
                         controller: emailController,
                         icon: Icons.alternate_email,
-                        text: 'email',
+                        text: 'Email',
+                        isPassword: false,
                       ),
-                      const SizedBox(height: 16),
+                      SizedBox(height: height * 0.02),
 
                       const Align(
                         alignment: Alignment.centerLeft,
                         child: Text('Name', style: AppTextStyles.label),
                       ),
-                      const SizedBox(height: 8),
+                      SizedBox(height: height * 0.01),
                       CustomeFormTextField(
                         controller: nameController,
                         icon: Icons.person_outline,
-                        text: 'name',
+                        text: 'Name',
+                        isPassword: false,
                       ),
-                      const SizedBox(height: 16),
+                      SizedBox(height: height * 0.02),
 
                       const Align(
                         alignment: Alignment.centerLeft,
                         child: Text('Password', style: AppTextStyles.label),
                       ),
-                      const SizedBox(height: 8),
+                      SizedBox(height: height * 0.01),
                       CustomeFormTextField(
                         controller: passwordController,
                         icon: Icons.lock_outline,
-                        text: 'password',
+                        text: 'Password',
+                        isPassword: true,
                       ),
-                      const SizedBox(height: 24),
+                      SizedBox(height: height * 0.03),
+
                       Row(
-                        mainAxisAlignment: .end,
+                        mainAxisAlignment: MainAxisAlignment.end,
                         children: [
                           TextButton(
                             onPressed: () {
                               Navigator.pushReplacement(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) {
-                                    return LoginScreen();
-                                  },
+                                  builder: (_) => const LoginScreen(),
                                 ),
                               );
                             },
                             child: Text(
-                              'have an account?',
+                              'Already have an account? \nLog in',
                               style: TextStyle(
                                 color: AppColors.buttoncolor,
-                                fontSize: 16,
+                                fontSize: width * 0.04,
                               ),
                             ),
                           ),
                         ],
                       ),
+                      SizedBox(height: height * 0.02),
                       CustomeButton(
                         text: 'Sign-Up',
                         onTap: () {
@@ -135,8 +164,7 @@ class _LoginScreenState extends State<SignUpScreen> {
                           );
                         },
                       ),
-                      const SizedBox(height: 16),
-
+                      SizedBox(height: height * 0.03),
                       const OrDivider(),
                     ],
                   );
